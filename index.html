@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA & Tech Solutions | Expert Copywriter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide-react/0.263.1/lucide-react.min.js"></script>
+    <style>
+        :root {
+            --chocolate: #D2691E;
+            --coral: #FF7F50;
+            --salmon: #FA8072;
+            --naranja: #F52727;
+            --gris-fondo: #F5F7FA;
+            --negro: #0A0A0A;
+            --ia-gradient: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            --glow-shadow: 0 0 15px rgba(255, 127, 80, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--gris-fondo);
+            color: var(--negro);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--negro);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--naranja);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--negro);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--coral);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.7)), 
+                        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2072') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 10%;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background-color: var(--coral);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            box-shadow: var(--glow-shadow);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            border-color: var(--coral);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 127, 80, 0.3);
+        }
+
+        /* --- Services Grid Section --- */
+        .section-container {
+            padding: 100px 10%;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-card:hover {
+            border-color: var(--coral);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 127, 80, 0.4);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: var(--ia-gradient);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* --- Subcategory Pages (Hidden by default) --- */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        .back-btn-container {
+            margin-top: 4rem;
+            width: 100%;
+        }
+
+        .back-btn {
+            background-color: var(--chocolate);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(210, 105, 30, 0.3);
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+            background-color: var(--coral);
+            box-shadow: 0 6px 20px rgba(255, 127, 80, 0.4);
+        }
+
+        /* --- About & Testimonials --- */
+        .about-section {
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 4rem;
+            padding: 100px 10%;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 30px;
+            box-shadow: 20px 20px 0 var(--salmon);
+        }
+
+        .testimonials {
+            background: var(--negro);
+            color: white;
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .test-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--coral);
+        }
+
+        .test-card img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            object-fit: cover;
+        }
+
+        /* --- Blog --- */
+        .blog-section {
+            padding: 100px 10%;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #f1f1f1;
+            padding: 80px 10% 40px;
+            color: var(--negro);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1.5rem;
+            color: var(--naranja);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.8rem;
+        }
+
+        .newsletter input {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 2000;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 860px) {
+            .menu-toggle { display: block; }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background: white;
+                width: 100%;
+                padding: 2rem;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+            nav ul.active { display: flex; }
+            .about-section { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            NEXT<span>GEN</span>
+        </div>
+        <nav>
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <ul id="nav-list">
+                <li><a href="#" onclick="showPage('home')">Inicio</a></li>
+                <li><a href="#servicios" onclick="showPage('home')">Servicios</a></li>
+                <li><a href="#quien-soy">Quién Soy</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Home Page Content -->
+        <div id="home" class="page active">
+            <div style="width: 100%;">
+                <!-- Hero -->
+                <section class="hero">
+                    <h1>Impulsamos el futuro con <br> Marketing Digital e IA</h1>
+                    <p>Transformamos visiones complejas en realidades digitales mediante tecnología de vanguardia y estrategias basadas en datos.</p>
+                    <a href="#servicios" class="cta-button">Explorar Proyectos</a>
+                </section>
+
+                <!-- Services Grid -->
+                <section id="servicios" class="section-container">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Nuestras Soluciones</h2>
+                    <p style="color: #666; max-width: 700px; margin: 0 auto 3rem;">Elige una categoría para descubrir cómo podemos escalar tu negocio.</p>
+                    
+                    <div class="grid-services">
+                        <div class="service-card" onclick="showPage('diseno-web')">
+                            <div class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></div>
+                            <h3>Diseño Web</h3>
+                            <p>Interfaces que enamoran y convierten.</p>
+                        </div>
+                        <div class="service-card" onclick="showPage('software')">
+                            <div class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+                            <h3>Software</h3>
+                            <p>Desarrollo robusto y escalable.</p>
+                        </div>
+                        <div class="service-card" onclick="showPage('escritura')">
+                            <div class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="m5 8 7-5 7 5"/><path d="m19 16-7 5-7-5"/></svg></div>
+                            <h3>Escritura y traducción</h3>
+                            <p>Traducción y transcripción experta.</p>
+                        </div>
+                        <div class="service-card" onclick="showPage('marketing')">
+                            <div class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+                            <h3>Marketing digital</h3>
+                            <p>SEO y estrategias de crecimiento.</p>
+                        </div>
+                        <div class="service-card" onclick="showPage('ia-services')">
+                            <div class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="M2 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="M12 18v4"/><path d="m16.24 16.24 2.83 2.83"/><path d="M18 12h4"/><path d="m16.24 7.76 2.83-2.83"/></svg></div>
+                            <h3>Servicios de IA</h3>
+                            <p>Automatización y modelos inteligentes.</p>
+                        </div>
+                        <div class="service-card" onclick="showPage('negocios')">
+                            <div class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div>
+                            <h3>Negocios</h3>
+                            <p>Consultoría y Business Intelligence.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quien Soy -->
+                <section id="quien-soy" class="about-section">
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=1000" alt="Sobre mi" class="about-img">
+                    </div>
+                    <div>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Pasión por la Innovación</h2>
+                        <p style="margin-bottom: 2rem;">Soy un estratega digital enfocado en la intersección entre el código y la creatividad. Mi misión es ayudar a las empresas a navegar el complejo mundo de la IA.</p>
+                        <a href="#" class="cta-button">Descargar CV</a>
+                    </div>
+                </section>
+
+                <!-- Testimonios -->
+                <section class="testimonials">
+                    <h2>Lo que dicen nuestros clientes</h2>
+                    <div class="testimonial-grid">
+                        <div class="test-card">
+                            <img src="https://i.pravatar.cc/150?u=1" alt="Cliente">
+                            <p>"La integración de IA en nuestro flujo de trabajo aumentó la productividad en un 40%. Un cambio radical."</p>
+                            <h4 style="margin-top:1rem; color: var(--coral)">Elena Rivas</h4>
+                            <small>CEO de TechStream</small>
+                        </div>
+                        <div class="test-card">
+                            <img src="https://i.pravatar.cc/150?u=2" alt="Cliente">
+                            <p>"El rediseño UI/UX de nuestra plataforma no solo se ve increíble, sino que duplicó nuestras conversiones."</p>
+                            <h4 style="margin-top:1rem; color: var(--coral)">Marcos Soto</h4>
+                            <small>Fundador de Bloom</small>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Blog -->
+                <section id="blog" class="blog-section">
+                    <h2 style="text-align: center;">Últimos Artículos</h2>
+                    <div class="blog-grid">
+                        <div class="blog-card">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800" alt="Post">
+                            <div class="blog-content">
+                                <h3>El futuro de los LLM</h3>
+                                <div class="blog-meta">
+                                    <span>Por Admin</span>
+                                    <span>❤️ 124 Likes</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="blog-card">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" alt="Post">
+                            <div class="blog-content">
+                                <h3>SEO en la era de la IA</h3>
+                                <div class="blog-meta">
+                                    <span>Por Admin</span>
+                                    <span>❤️ 89 Likes</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="blog-card">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800" alt="Post">
+                            <div class="blog-content">
+                                <h3>Python vs Node.js en 2024</h3>
+                                <div class="blog-meta">
+                                    <span>Por Admin</span>
+                                    <span>❤️ 210 Likes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Dynamic Service Pages -->
+        
+        <!-- Diseño Web Sub -->
+        <div id="diseno-web" class="page section-container">
+            <h2 style="color: var(--naranja)">Diseño Web</h2>
+            <div class="grid-services">
+                <div class="service-card"><h3>Diseño de creadores de sitios web</h3><p>Wix, Shopify, Webflow</p></div>
+                <div class="service-card"><h3>Diseño web UI/UX</h3><p>Figma y Prototipado</p></div>
+            </div>
+            <div class="back-btn-container">
+                <a class="back-btn" onclick="goToServices()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Regresar a nuestros servicios
+                </a>
+            </div>
+        </div>
+
+        <!-- Software Sub -->
+        <div id="software" class="page section-container">
+            <h2 style="color: var(--naranja)">Desarrollo de Software</h2>
+            <div class="grid-services">
+                <div class="service-card"><h3>Desarrollo en Python</h3></div>
+                <div class="service-card"><h3>Desarrollo en HTML y CSS</h3></div>
+                <div class="service-card"><h3>Desarrollo en JavaScript</h3></div>
+                <div class="service-card"><h3>API e Integraciones</h3></div>
+                <div class="service-card"><h3>Desarrollo de e-commerce</h3></div>
+                <div class="service-card"><h3>Desarrollo en PL/SQL</h3></div>
+                <div class="service-card"><h3>Desarrollo en Informix</h3></div>
+            </div>
+            <div class="back-btn-container">
+                <a class="back-btn" onclick="goToServices()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Regresar a nuestros servicios
+                </a>
+            </div>
+        </div>
+
+        <!-- Escritura Sub -->
+        <div id="escritura" class="page section-container">
+            <h2 style="color: var(--naranja)">Escritura y Traducción</h2>
+            <div class="grid-services">
+                <div class="service-card"><h3>Transcripción de audio a texto</h3></div>
+                <div class="service-card"><h3>Transcripción de video a texto</h3></div>
+                <div class="service-card"><h3>Traducción</h3></div>
+            </div>
+            <div class="back-btn-container">
+                <a class="back-btn" onclick="goToServices()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Regresar a nuestros servicios
+                </a>
+            </div>
+        </div>
+
+        <!-- Marketing Sub -->
+        <div id="marketing" class="page section-container">
+            <h2 style="color: var(--naranja)">Marketing digital</h2>
+            <div class="grid-services">
+                <div class="service-card"><h3>Posicionamiento SEO</h3></div>
+                <div class="service-card"><h3>Redes Sociales</h3></div>
+                <div class="service-card"><h3>Motores de búsqueda</h3></div>
+            </div>
+            <div class="back-btn-container">
+                <a class="back-btn" onclick="goToServices()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Regresar a nuestros servicios
+                </a>
+            </div>
+        </div>
+
+        <!-- IA Sub -->
+        <div id="ia-services" class="page section-container">
+            <h2 style="color: var(--naranja)">Servicios de IA</h2>
+            <div class="grid-services">
+                <div class="service-card"><h3>Desarrollo de IA</h3></div>
+                <div class="service-card"><h3>Aplicaciones de IA</h3></div>
+                <div class="service-card"><h3>Chatbots de IA</h3></div>
+                <div class="service-card"><h3>Integraciones de IA</h3></div>
+                <div class="service-card"><h3>Perfeccionamiento del modelo de IA</h3></div>
+            </div>
+            <div class="back-btn-container">
+                <a class="back-btn" onclick="goToServices()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Regresar a nuestros servicios
+                </a>
+            </div>
+        </div>
+
+        <!-- Negocios Sub -->
+        <div id="negocios" class="page section-container">
+            <h2 style="color: var(--naranja)">Negocios</h2>
+            <div class="grid-services">
+                <div class="service-card"><h3>Consultoría de IA</h3></div>
+                <div class="service-card"><h3>Gestión de proyectos</h3></div>
+                <div class="service-card"><h3>Gestión de software</h3></div>
+                <div class="service-card"><h3>Business intelligence</h3></div>
+            </div>
+            <div class="back-btn-container">
+                <a class="back-btn" onclick="goToServices()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    Regresar a nuestros servicios
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>NEXTGEN IA</h4>
+                <p>Liderando la transformación digital con ética y eficiencia.</p>
+                <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+                    <span>Twitter</span> <span>LinkedIn</span> <span>Instagram</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li>Políticas</li>
+                    <li>Blog</li>
+                    <li>Soporte</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <div class="newsletter">
+                    <input type="email" placeholder="Tu email...">
+                    <button class="cta-button" style="width: 100%; border-radius: 5px; padding: 0.5rem;">Suscribirse</button>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li>© 2024 Derechos Reservados</li>
+                    <li>Contacto Legal</li>
+                    <li>Términos y Condiciones</li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón WhatsApp -->
+    <div class="whatsapp-btn" onclick="window.open('https://wa.me/573112241803')">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </div>
+
+    <script>
+        // Hamburguer Menu Logic
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenu.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        // SPA Navigation Logic
+        function showPage(pageId) {
+            // Cerrar menú móvil si está abierto
+            navList.classList.remove('active');
+            
+            // Ocultar todas las páginas
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Mostrar la página seleccionada
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Return to main services section
+        function goToServices() {
+            showPage('home');
+            // Scroll exacto a la sección de servicios después de mostrar el home
+            setTimeout(() => {
+                const target = document.querySelector('#servicios');
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        }
+
+        // Smooth scroll for anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('onclick')) return;
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
